@@ -12,6 +12,8 @@ const progressFillVariants = cva(
         success: 'bg-success-primary',
         warning: 'bg-warning-primary',
         error: 'bg-error-primary',
+        /** 상태가 아닌 양 — 여럿을 나란히 견줄 때 강조할 것만 default 로 두고 나머지를 가라앉힌다. */
+        neutral: 'bg-fg-muted',
       },
     },
     defaultVariants: { variant: 'default' },
@@ -45,14 +47,18 @@ const WAVE_PATH = (() => {
   return `M 0 5 ${seg.join(' ')}`
 })()
 
-const waveStrokeVariants: Record<'default' | 'success' | 'warning' | 'error', string> = {
+type ProgressVariant = 'default' | 'success' | 'warning' | 'error' | 'neutral'
+
+const waveStrokeVariants: Record<ProgressVariant, string> = {
+  neutral: 'stroke-fg-muted',
   default: 'stroke-primary',
   success: 'stroke-success-primary',
   warning: 'stroke-warning-primary',
   error: 'stroke-error-primary',
 }
 
-const waveDotVariants: Record<'default' | 'success' | 'warning' | 'error', string> = {
+const waveDotVariants: Record<ProgressVariant, string> = {
+  neutral: 'bg-fg-muted',
   default: 'bg-primary',
   success: 'bg-success-primary',
   warning: 'bg-warning-primary',
