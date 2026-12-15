@@ -836,6 +836,13 @@ export {
   UserPlus,
   Users,
   X,
+  BookOpen,
+  CalendarIcon,
+  ChevronUp,
+  Clock,
+  Funnel,
+  Info,
+  Upload,
 } from './icons'
 export type { IconSize, LucideIcon, LucideProps } from './icons'
 

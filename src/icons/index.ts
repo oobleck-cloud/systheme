@@ -73,6 +73,14 @@ export {
   UserPlus,
   Users,
   X,
+  BookOpen,
+  // NOTE: lucide `Calendar` 대신 `CalendarIcon` — DS 에 동명 `Calendar` 컴포넌트가 있어 배럴에서 충돌한다.
+  CalendarIcon,
+  ChevronUp,
+  Clock,
+  Funnel,
+  Info,
+  Upload,
 } from 'lucide-react'
 
 export type { LucideIcon, LucideProps } from 'lucide-react'
