@@ -1,0 +1,58 @@
+{
+  "id": "mobile-nav-item",
+  "state": {
+    "selected": "boolean",
+    "href": "string",
+    "density": "'default' | 'loose'"
+  },
+  "events": [
+    "onClick"
+  ],
+  "anatomy": {
+    "id": "root",
+    "intent": "routing-link",
+    "binding": "href",
+    "children": [
+      {
+        "id": "indicator",
+        "intent": "state-indicator",
+        "binding": "selected",
+        "children": [
+          {
+            "id": "icon",
+            "intent": "icon",
+            "slot": true
+          }
+        ]
+      },
+      {
+        "id": "label",
+        "intent": "value-display",
+        "slot": true
+      }
+    ],
+    "emits": "navigation-event"
+  },
+  "usage": {
+    "when": [
+      "MobileBottomNav 의 한 항목 — 아이콘과 짧은 라벨",
+      "지금 화면의 항목은 selected: 아이콘 뒤에 primary-container 표시, 라벨이 짙어진다(링크면 aria-current=page)",
+      "고른 항목은 표시 영역 primary-container 바탕, 라벨 text-fg(loose 는 굵게)"
+    ],
+    "avoid": [
+      "MobileBottomNav 밖에 혼자 두지 않는다"
+    ],
+    "limits": {
+      "label": "한 줄 2~5자 명사"
+    },
+    "states": {
+      "disabled": "단추 항목만. 눌리지 않는다"
+    },
+    "placement": [
+      "MobileBottomNav children"
+    ],
+    "examples": [
+      "components-l1-mobilebottomnav--default"
+    ]
+  }
+}

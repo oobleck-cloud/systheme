@@ -1,0 +1,69 @@
+{
+  "id": "app-bar",
+  "state": {
+    "title": "ReactNode",
+    "density": "'default' | 'loose'"
+  },
+  "events": [
+    "onBack"
+  ],
+  "anatomy": {
+    "id": "root",
+    "intent": "ornament",
+    "children": [
+      {
+        "id": "leading",
+        "intent": "ornament",
+        "slot": true,
+        "children": [
+          {
+            "id": "back",
+            "intent": "press-action",
+            "emits": "onBack",
+            "children": [
+              {
+                "id": "back-icon",
+                "intent": "icon",
+                "binding": "@chevron-left"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "title",
+        "intent": "value-display",
+        "binding": "title"
+      },
+      {
+        "id": "trailing",
+        "intent": "ornament",
+        "slot": true
+      }
+    ]
+  },
+  "usage": {
+    "when": [
+      "모바일 앱 화면 맨 위 제목 줄 — 가운데 제목, 왼쪽 뒤로, 오른쪽 아이콘 단추 하나",
+      "onBack 을 주면 뒤로 단추가 나온다. 닫기처럼 다른 단추면 leading 에 넣는다",
+      "현장용 넉넉한 화면은 density loose(높이 64·단추 48·제목 lg)"
+    ],
+    "avoid": [
+      "데스크톱 운영 콘솔의 화면 머리에는 쓰지 않는다 → PageHeader",
+      "오른쪽에 단추를 여럿 두지 않는다 — 하나만, 나머지는 Menu 로 접는다"
+    ],
+    "limits": {
+      "label": "제목 한 줄. 넘치면 말줄임"
+    },
+    "states": {
+      "overflow": "제목은 truncate. 양쪽 자리는 비어도 같은 폭이라 제목이 가운데에 선다"
+    },
+    "placement": [
+      "화면 맨 위 고정, 본문 스크롤과 분리"
+    ],
+    "examples": [
+      "components-l1-appbar--default",
+      "components-l1-appbar--loose"
+    ]
+  }
+}

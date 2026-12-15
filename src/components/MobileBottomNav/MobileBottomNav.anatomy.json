@@ -1,0 +1,43 @@
+{
+  "id": "mobile-bottom-nav",
+  "state": {
+    "density": "'default' | 'loose'"
+  },
+  "events": [],
+  "anatomy": {
+    "id": "root",
+    "intent": "ornament",
+    "traversal": {
+      "axis": "inline"
+    },
+    "children": [
+      {
+        "id": "items",
+        "intent": "ornament",
+        "slot": true
+      }
+    ]
+  },
+  "usage": {
+    "when": [
+      "모바일 앱의 최상위 화면 3~5개(오늘·지도·전체 상담·내 정보)를 오가는 맨 아래 고정 메뉴",
+      "현장용 넉넉한 화면은 density loose — 안의 MobileNavItem 이 따른다"
+    ],
+    "avoid": [
+      "데스크톱 운영 콘솔에는 쓰지 않는다 → Sidebar",
+      "한 화면 안의 보기 전환에는 쓰지 않는다 → SegmentedControl·TabBar",
+      "6개 이상이면 쓰지 않는다 — 내 정보 화면 안으로 옮긴다"
+    ],
+    "limits": {
+      "items": "3~5개"
+    },
+    "states": {
+      "empty": "없다 — 항목 없이 그리지 않는다"
+    },
+    "placement": [
+      "화면 맨 아래 고정. 하단 안전 영역 여백은 부품이 둔다",
+      "Fab 은 이 메뉴 위에 띄운다"
+    ],
+    "examples": ["components-l1-mobilebottomnav--default", "components-l1-mobilebottomnav--loose"]
+  }
+}
