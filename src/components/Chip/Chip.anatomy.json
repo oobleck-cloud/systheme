@@ -1,0 +1,46 @@
+{
+  "id": "chip",
+  "state": {
+    "selected": "boolean"
+  },
+  "events": [
+    "onClick"
+  ],
+  "anatomy": {
+    "id": "root",
+    "intent": "toggle",
+    "binding": "selected",
+    "children": [
+      {
+        "id": "label",
+        "intent": "value-display",
+        "slot": true
+      }
+    ],
+    "emits": "onClick"
+  },
+  "usage": {
+    "when": [
+      "모바일 화면 위쪽에서 목록을 한 갈래로 좁히는 칩 줄(전체·오늘·내일) — 칩 하나하나를 부르는 쪽이 그리고 고름 상태를 정한다",
+      "고른 칩은 primary 채움, 안 고른 칩은 바탕 없이 흐린 글자"
+    ],
+    "avoid": [
+      "칩 묶음의 고름 상태·키보드 이동까지 맡기려면 → FilterChipGroup",
+      "보기 전환(목록 | 지도) 2~4개면 → SegmentedControl",
+      "값을 보여 주기만 하는 칩이면 → Tag"
+    ],
+    "limits": {
+      "label": "한 줄 2~6자 명사",
+      "items": "한 줄에 들어가는 만큼. 넘치면 가로 스크롤 줄에 넣는다"
+    },
+    "states": {
+      "disabled": "opacity-50, 눌리지 않는다"
+    },
+    "placement": [
+      "화면 제목 아래 가로 줄, 칩 사이 gap-1"
+    ],
+    "examples": [
+      "components-l1-chip--row"
+    ]
+  }
+}

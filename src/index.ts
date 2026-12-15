@@ -489,6 +489,16 @@ export { Drawer } from './components/Drawer'
 export type { DrawerProps } from './components/Drawer'
 export { Fab, FabMenu } from './components/Fab'
 export type { FabMenuItem, FabMenuProps, FabProps } from './components/Fab'
+export { AppBar } from './components/AppBar'
+export type { AppBarProps } from './components/AppBar'
+export { Chip } from './components/Chip'
+export type { ChipProps } from './components/Chip'
+export { MobileBottomNav, MobileNavItem } from './components/MobileBottomNav'
+export type {
+  MobileBottomNavProps,
+  MobileNavDensity,
+  MobileNavItemProps,
+} from './components/MobileBottomNav'
 
 export { SideSheet, SideSheetHost, useSideSheetHost } from './components/SideSheet'
 export type { SideSheetProps, SideSheetSide } from './components/SideSheet'
