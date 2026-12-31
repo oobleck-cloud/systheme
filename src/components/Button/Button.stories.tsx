@@ -84,6 +84,9 @@ export const Variants: Story = {
       <Button {...args} variant="destructive-outline">
         Destructive Outline
       </Button>
+      <Button {...args} variant="destructive-ghost">
+        Destructive Ghost
+      </Button>
     </div>
   ),
 }

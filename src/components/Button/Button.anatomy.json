@@ -51,7 +51,7 @@
     },
     "placement": [
       "액션 바에서 primary 는 맨 오른쪽, 취소는 그 왼쪽",
-      "헤더 밴드 우측 액션은 최대 2개(primary 1 + outline 1)"
+      "헤더 밴드 우측 액션은 최대 2개(primary 1 + outline 1). 상세 머리의 위험 동작은 여기에 더해 맨 왼쪽에 destructive-ghost 로"
     ],
     "examples": [
       "screens/planner-detail",

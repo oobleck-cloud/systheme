@@ -25,6 +25,8 @@ type TableProps = React.HTMLAttributes<HTMLDivElement> & {
    * 명시하지 않아도 컨텍스트 density 가 자동 적용됩니다.
    */
   density?: TableDensity
+  /** 행 사이 선 — `subtle`: 카드 안에 든 표처럼 바깥 선이 이미 있어 안쪽 선을 눌러야 할 때. */
+  divider?: 'default' | 'subtle'
   /**
    * 헤더(thead)를 세로 sticky 로 쓸 수 있게 자체 가로 스크롤 래퍼를 끈다.
    * CSS 규칙상 `overflow-x-auto` 래퍼가 있으면 thead 의 `sticky top` 이 그 래퍼 기준으로 붙어
@@ -44,6 +46,7 @@ function Table({
   className,
   chrome = 'panel',
   density,
+  divider = 'default',
   stickyHeader = false,
   loading = false,
   loadingSlot,
@@ -56,7 +59,11 @@ function Table({
       <div
         data-slot="table-root"
         data-density={density}
-        className={cn('relative w-full', className)}
+        className={cn(
+          'relative w-full',
+          divider === 'subtle' && '[&_td]:border-border-subtle [&_th]:border-border-subtle',
+          className,
+        )}
         {...props}
       >
         {loading ? (

@@ -64,8 +64,9 @@
       "error": "Alert 를 표 위에"
     },
     "placement": [
-      "벌크 액션 바는 하단 고정 + AI Dock 여백",
-      "운영 목록은 density=\"snug\"(칸 위아래 7px, 글자 14px) — 두 줄 칸이 있어도 한 화면에 더 많은 행. 읽는 표는 default"
+      "벌크 액션 바는 하단 고정 + 앱의 바닥 여백",
+      "운영 목록은 density=\"snug\"(칸 위아래 7px, 글자 14px) — 두 줄 칸이 있어도 한 화면에 더 많은 행. 읽는 표는 default",
+      "줄 높이·선 색을 화면에서 className 으로 덮지 않는다 — density 와 divider(카드 안 표는 subtle)로 고른다"
     ],
     "examples": [
       "components-l3-pivottable--default",

@@ -16,7 +16,7 @@ export type BulkSelectionBarProps = React.HTMLAttributes<HTMLDivElement> & {
   onPrimaryAction?: () => void
   onClearSelection?: () => void
   /**
-   * 목록 위에 떠 있는 바 — 스크롤 영역 아래(AI Dock 여백 위)에 붙어 가운데에 내용 폭으로 뜬다.
+   * 목록 위에 떠 있는 바 — 스크롤 영역 아래(앱의 바닥 여백 위)에 붙어 가운데에 내용 폭으로 뜬다.
    * 행이 그 아래로 지나가도 표의 한 줄처럼 읽히지 않게 흰 면 · 그림자로 띄운다. 기본(false)은 목록 머리에 붙는 띠.
    */
   floating?: boolean
@@ -42,7 +42,7 @@ const BulkSelectionBar = forwardRef<HTMLDivElement, BulkSelectionBarProps>(
     const [mounted, setMounted] = useState(false)
     useEffect(() => setMounted(true), [])
     if (floating) {
-      // 화면(뷰포트) 바닥에 고정 — 하단 크롬(앱의 AI 도크)과 같은 높이(--ds-floating-bar-bottom)에,
+      // 화면(뷰포트) 바닥에 고정 — 앱의 하단 크롬과 같은 높이(--ds-floating-bar-bottom)에,
       // 가로로는 그 크롬이 차지한 폭(--ds-bottom-chrome-inline-clearance)을 비운 나머지의 가운데. 둘 다 앱 셸이 준다(DS 기본 1rem·0).
       // 포털로 body 에 그린다 — 조상에 transform 이 있으면 fixed 가 그 조상 기준이 된다.
       return mounted

@@ -174,7 +174,7 @@ const BarSteps = forwardRef<
                   ? 'sr-only'
                   : cn(
                       'text-xs whitespace-nowrap',
-                      status === 'current' ? 'font-semibold text-fg' : 'text-fg-muted',
+                      status === 'current' ? 'font-semibold text-fg' : 'text-fg-subtle',
                     ),
               )}
             >

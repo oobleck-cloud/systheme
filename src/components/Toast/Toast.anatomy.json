@@ -69,7 +69,7 @@
       "error": "severity danger, 자동 닫힘 없음"
     },
     "placement": [
-      "오른쪽 아래. AI Dock 위"
+      "오른쪽 아래"
     ],
     "examples": [
       "components-l2-toast--default"

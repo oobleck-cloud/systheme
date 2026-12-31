@@ -1,0 +1,55 @@
+{
+  "id": "fact-strip",
+  "state": {
+    "items": "FactStripItem[]",
+    "trailing": "ReactNode",
+    "loading": "boolean",
+    "loadingCount": "number"
+  },
+  "anatomy": {
+    "id": "root",
+    "intent": "value-display",
+    "binding": "items",
+    "children": [
+      {
+        "id": "item",
+        "intent": "field-rhythm",
+        "binding": "items"
+      },
+      {
+        "id": "trailing",
+        "intent": "ornament",
+        "binding": "trailing",
+        "slot": true
+      }
+    ]
+  },
+  "usage": {
+    "when": [
+      "상세 화면 머리 아래에서 이 레코드의 지금을 한 줄로 말할 때 — 지금 할 일 · 기한 · 다음 일정"
+    ],
+    "avoid": [
+      "긴 속성 목록에 쓰지 않는다 → DescriptionRow",
+      "펼친 행 안의 세로 사실 목록에 쓰지 않는다 → FactList",
+      "지표 숫자를 크게 늘어놓는 통계 타일로 쓰지 않는다"
+    ],
+    "limits": {
+      "perRegion": 1,
+      "items": "3~5칸. 상태에 따라 그 단계의 관심사를 맨 앞에 둔다",
+      "label": "라벨은 6자 안팎 명사. 값·아랫줄은 한 줄 말줄임(최대 폭 288px)"
+    },
+    "states": {
+      "loading": "loading — 세 줄 높이의 자리를 잡는다. 화면이 따로 뼈대를 그리지 않는다",
+      "empty": "칸이 없으면 이 부품을 그리지 않는다",
+      "overflow": "칸은 내용 폭, 좁으면 다음 줄로 넘어간다"
+    },
+    "placement": [
+      "PageHeader 의 children. 오른쪽 끝(trailing)에는 Steps appearance=bar",
+      "모든 칸이 같은 글자 크기·굵기다. 급한 것은 색으로만 — 기한만 급하면 subTone"
+    ],
+    "examples": [
+      "components-l1-factstrip--with-stages",
+      "components-l1-factstrip--in-detail-header"
+    ]
+  }
+}

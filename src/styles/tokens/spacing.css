@@ -18,7 +18,7 @@
   --ds-spacing-24: 6rem; /* 96px */
 
   /*
-   * 화면 하단에 떠 있는 앱 크롬(AI Dock 등)이 가리는 높이.
+   * 화면 하단에 떠 있는 앱 크롬이 가리는 높이, 또는 앱이 정한 바닥 여백.
    *
    * DS 는 그 크롬의 존재를 모르므로 기본값은 0 이고, 앱 셸이 자기 값으로 덮어쓴다
    * (mvos: `--ds-bottom-chrome-clearance: var(--mvos-bottom-clearance)`).

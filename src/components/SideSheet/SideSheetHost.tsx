@@ -23,7 +23,7 @@ const SideSheetHostContext = createContext<SideSheetHostContextValue | null>(nul
  * 시트는 이 호스트의 슬롯으로 포털된다. 화면 깊은 곳(위젯 안)에서 `<SideSheet>` 를 열어도
  * 폭 계산은 셸 한 곳에서만 일어나므로, 화면마다 레이아웃을 고칠 필요가 없다.
  *
- * `fixed` 로 떠 있는 크롬(AI Dock 등)은 플렉스 바깥이라 자동으로 비켜서지 못한다.
+ * `fixed` 로 떠 있는 크롬은 플렉스 바깥이라 자동으로 비켜서지 못한다.
  * 호스트가 루트에 두 CSS 변수를 계속 갱신해 두니 그 값을 읽어 비켜서면 된다:
  * `--ds-side-sheet-inset-start` / `--ds-side-sheet-inset-end` (열려 있지 않으면 `0px`).
  *

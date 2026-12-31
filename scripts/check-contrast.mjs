@@ -67,7 +67,7 @@ function resolve1(value, vars, depth = 0) {
       a: 1,
     }
   }
-  const varRef = value.match(/^var\((--[\w-]+)\)$/)
+  const varRef = value.match(/^var\(\s*(--[\w-]+)\s*\)$/)
   if (varRef) return resolve1(vars[varRef[1]], vars, depth + 1)
   // oklch(from var(--x) l c h / 0.4)
   const rel = value.match(/^oklch\(from\s+var\((--[\w-]+)\)\s+l\s+c\s+h\s*\/\s*([\d.]+)\)$/)
