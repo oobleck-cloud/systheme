@@ -58,8 +58,14 @@ export const Default: Story = {
     const canvas = within(canvasElement)
     await expect(canvas.getByRole('navigation', { name: '주 메뉴' })).toBeInTheDocument()
     await userEvent.click(canvas.getByRole('button', { name: '지도' }))
-    await expect(canvas.getByRole('button', { name: '지도' })).toHaveAttribute('aria-pressed', 'true')
-    await expect(canvas.getByRole('button', { name: '오늘' })).toHaveAttribute('aria-pressed', 'false')
+    await expect(canvas.getByRole('button', { name: '지도' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
+    await expect(canvas.getByRole('button', { name: '오늘' })).toHaveAttribute(
+      'aria-pressed',
+      'false',
+    )
   },
 }
 

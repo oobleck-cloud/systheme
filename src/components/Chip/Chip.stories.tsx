@@ -55,7 +55,13 @@ export const Row: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await userEvent.click(canvas.getByRole('button', { name: '오늘' }))
-    await expect(canvas.getByRole('button', { name: '오늘' })).toHaveAttribute('aria-pressed', 'true')
-    await expect(canvas.getByRole('button', { name: '전체' })).toHaveAttribute('aria-pressed', 'false')
+    await expect(canvas.getByRole('button', { name: '오늘' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    )
+    await expect(canvas.getByRole('button', { name: '전체' })).toHaveAttribute(
+      'aria-pressed',
+      'false',
+    )
   },
 }

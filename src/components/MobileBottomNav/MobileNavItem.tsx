@@ -72,7 +72,9 @@ const MobileNavItem = forwardRef<HTMLAnchorElement | HTMLButtonElement, MobileNa
           className={cn(
             'whitespace-nowrap',
             density === 'loose' ? 'text-sm' : 'text-xs',
-            selected ? cn('text-fg', density === 'loose' ? 'font-bold' : 'font-medium') : 'font-medium text-fg-subtle',
+            selected
+              ? cn('text-fg', density === 'loose' ? 'font-bold' : 'font-medium')
+              : 'font-medium text-fg-subtle',
           )}
         >
           {label}

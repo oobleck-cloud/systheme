@@ -26,7 +26,9 @@ const Chip = forwardRef<HTMLButtonElement, ChipProps>(
         'inline-flex shrink-0 items-center rounded-full px-3 py-1 text-sm whitespace-nowrap transition-colors',
         'focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:outline-none',
         'disabled:pointer-events-none disabled:opacity-50',
-        selected ? 'bg-primary font-medium text-primary-fg' : 'text-fg-muted hover:bg-muted hover:text-fg',
+        selected
+          ? 'bg-primary font-medium text-primary-fg'
+          : 'text-fg-muted hover:bg-muted hover:text-fg',
         className,
       )}
       {...props}
