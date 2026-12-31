@@ -9,6 +9,8 @@ export const buttonColorVariants = {
     'bg-primary-container text-on-primary-container hover:bg-primary-container-hover focus-visible:ring-primary disabled:bg-disabled-container disabled:text-on-disabled disabled:opacity-100',
   outline: 'border border-border bg-transparent text-fg hover:bg-surface focus-visible:ring-border',
   ghost: 'text-fg hover:bg-secondary focus-visible:ring-border',
+  /* 위험하지만 이 화면의 주 동작이 아닌 것(머리의 「주문 취소」) — 글자만 위험색. 확인 창의 실행 버튼은 destructive. */
+  'destructive-ghost': 'text-error-text hover:bg-error-subtle focus-visible:ring-destructive',
   destructive:
     'bg-destructive text-destructive-fg hover:bg-destructive-hover focus-visible:ring-destructive disabled:bg-disabled-container disabled:text-on-disabled disabled:opacity-100',
   'destructive-outline':

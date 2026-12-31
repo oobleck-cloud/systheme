@@ -6,7 +6,7 @@ import { Spinner } from '@/components/Spinner'
 import { Surface } from '@/primitives/surface'
 import { cn } from '@/utils/cn'
 
-export type TableDensity = 'comfortable' | 'default' | 'compact'
+export type TableDensity = 'comfortable' | 'default' | 'snug' | 'compact'
 
 type TableProps = React.HTMLAttributes<HTMLDivElement> & {
   /**
@@ -18,6 +18,7 @@ type TableProps = React.HTMLAttributes<HTMLDivElement> & {
    * 행·헤더의 패딩·폰트 크기 스케일.
    * - `comfortable`: 모바일/터치 친화 (넓은 여백)
    * - `default`: 어드민 기본값
+   * - `snug`: 운영 콘솔 목록 — 글자는 default 그대로, 위아래 여백만 줄인다
    * - `compact`: 데이터 집약형 화면
    *
    * 부모 컨테이너에 `data-density` 속성이 있으면 그 값을 상속하므로

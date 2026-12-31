@@ -1,7 +1,7 @@
 /*
  * Density tokens
  *
- * 사용법: 어떤 컨테이너에든 `data-density="comfortable|default|compact"` 를 달면
+ * 사용법: 어떤 컨테이너에든 `data-density="comfortable|default|snug|compact"` 를 달면
  * 해당 subtree 의 모든 density-aware 컴포넌트가 자동으로 스케일 조정됩니다.
  *
  *   comfortable — 모바일, 온보딩, 넓은 폼 (터치 친화)
@@ -71,6 +71,19 @@
   --ds-density-timetable-time-col-w: 4rem;
   --ds-density-timetable-min-col: 7.25rem;
   --ds-density-timetable-rail-size: 0.6875rem; /* 11px */
+}
+
+/* ── Snug (운영 콘솔 목록 표) ─────────────────────────────────────────────
+ * default 와 compact 사이. 글자 크기(14/12)와 좌우 여백은 default 그대로 두고 위아래만 줄여
+ * 두 줄짜리 칸이 있는 목록을 한 화면에 더 많이 보인다. 표만 바꾸고 컨트롤 높이는 상속한다. */
+[data-density='snug'] {
+  --ds-density-table-head-py: 0.5rem; /* 8px */
+  --ds-density-table-head-px: 0.75rem; /* 12px */
+  --ds-density-table-head-size: 0.75rem; /* 12px = xs */
+
+  --ds-density-table-cell-py: 0.4375rem; /* 7px */
+  --ds-density-table-cell-px: 0.75rem; /* 12px */
+  --ds-density-table-cell-size: 0.875rem; /* 14px = sm */
 }
 
 /* ── Compact (데이터 집약형 어드민 / POS) ───────────────────────────────────── */

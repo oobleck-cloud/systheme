@@ -93,3 +93,33 @@ describe('Sidebar — 접힌 플라이아웃', () => {
     expect(trigger).toHaveAttribute('aria-expanded', 'false')
   })
 })
+
+describe('Sidebar 건수 배지', () => {
+  const WITH_BADGE: SidebarItem[] = [
+    {
+      id: 'chat-group',
+      label: '채팅',
+      href: '#chat',
+      children: [
+        { id: 'chat', label: '상담 채팅', href: '/chat', badgeCount: 3 },
+        { id: 'specs', label: '답변 기준', href: '/specs', badgeCount: 0 },
+      ],
+    },
+  ]
+  const badges = (container: HTMLElement) =>
+    Array.from(container.querySelectorAll('[data-slot="sidebar-badge"]')).map((b) => b.textContent)
+
+  it('펼친 묶음은 하위 항목에만 건수를 단다 — 0건은 그리지 않는다', () => {
+    const { container } = render(
+      <Sidebar items={WITH_BADGE} activeItemId="chat" onNavigate={vi.fn()} />,
+    )
+    expect(badges(container)).toEqual(['3건'])
+  })
+
+  it('접힌 사이드바는 묶음 아이콘에 점 하나 — 건수는 화면리더가 읽는다', () => {
+    const { container } = render(
+      <Sidebar items={WITH_BADGE} activeItemId="chat" collapsed onNavigate={vi.fn()} />,
+    )
+    expect(badges(container)).toEqual(['3건'])
+  })
+})

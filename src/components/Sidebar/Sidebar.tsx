@@ -17,6 +17,7 @@ import { createPortal } from 'react-dom'
 import { IconButton } from '@/components/IconButton'
 import { spring } from '@/foundations/motionTokens'
 import { ChevronLeft, createIconElement } from '@/icons'
+import { Badge } from '@/components/Badge'
 import { AnchorContextSurface } from '@/primitives/anchorContextSurface'
 import {
   ANCHOR_PANEL_FALLBACK_SIZE_PX,
@@ -40,6 +41,8 @@ export type SidebarItem = {
   label: string
   href: string
   icon?: React.ReactNode
+  /** 지금 손볼 건수. 0·미지정이면 그리지 않는다. 묶음에 주면 펼쳤을 때는 하위 항목에 맡기고 접혔을 때만 보인다. */
+  badgeCount?: number
   children?: SidebarItem[]
 }
 
@@ -62,15 +65,41 @@ const sidebarRootVariants = cva(
 
 const navLinkClass = (active: boolean) =>
   cn(
-    'flex items-center gap-2 rounded-md px-2 py-2 text-sm font-medium no-underline transition-colors duration-effects-fast ease-standard hover:no-underline',
+    'flex items-center gap-2 rounded-md px-2 py-1.5 text-sm font-medium no-underline transition-colors duration-effects-fast ease-standard hover:no-underline',
     active ? 'bg-secondary text-fg' : 'text-fg-subtle hover:bg-secondary/60 hover:text-fg',
   )
 
 const groupButtonClass = (active: boolean) =>
   cn(
-    'flex w-full items-center gap-2 rounded-md px-2 py-2 text-sm font-medium transition-colors duration-effects-fast ease-standard',
+    'flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-sm font-medium transition-colors duration-effects-fast ease-standard',
     active ? 'bg-secondary text-fg' : 'text-fg-subtle hover:bg-secondary/60 hover:text-fg',
   )
+
+const BADGE_MAX = 99
+
+/** 손볼 건수 — 실패·지연처럼 조치가 필요한 수만 싣는다(색 = 조치 필요도). 접힌 레일에서는 아이콘 위 점으로 줄인다. */
+function SidebarBadge({ count, collapsed = false }: { count?: number; collapsed?: boolean }) {
+  if (!count || count <= 0) return null
+  if (collapsed) {
+    return (
+      <span data-slot="sidebar-badge" className="absolute top-1 right-1">
+        <span aria-hidden className="block size-2 rounded-full bg-error-primary" />
+        <span className="sr-only">{count}건</span>
+      </span>
+    )
+  }
+  return (
+    <Badge data-slot="sidebar-badge" size="sm" variant="error" className="ml-auto tabular-nums">
+      {count > BADGE_MAX ? `${BADGE_MAX}+` : count}
+      <span className="sr-only">건</span>
+    </Badge>
+  )
+}
+
+/** 묶음의 하위 항목이 가진 건수 합 — 묶음이 접혀 하위가 안 보일 때 묶음 이름 옆에 보인다. */
+function badgeTotal(item: SidebarItem): number {
+  return item.badgeCount ?? (item.children ?? []).reduce((sum, child) => sum + badgeTotal(child), 0)
+}
 
 function depthPadStyle(depth: number, stepRem = 0.5): CSSProperties {
   return { '--ds-sidebar-depth-pad': `${depth * stepRem}rem` } as CSSProperties
@@ -129,7 +158,7 @@ function GroupChevron({ expanded }: { expanded: boolean }) {
       data-slot="sidebar-group-chevron"
       className={cn(
         'inline-flex shrink-0 transition-transform duration-effects-fast ease-snappy',
-        expanded && '-rotate-90',
+        expanded ? '-rotate-90' : 'rotate-180',
       )}
       aria-hidden
     >
@@ -174,7 +203,7 @@ function SidebarNavLink({ item, active, collapsed, onNavigate }: SidebarNavLinkP
     <a
       data-slot="sidebar-nav-item"
       href={item.href}
-      className={navLinkClass(active)}
+      className={cn('relative', navLinkClass(active))}
       aria-current={active ? 'page' : undefined}
       title={collapsed ? item.label : undefined}
       onClick={(e) => {
@@ -197,6 +226,7 @@ function SidebarNavLink({ item, active, collapsed, onNavigate }: SidebarNavLinkP
       <span data-slot="sidebar-label" className={cn('min-w-0 truncate', collapsed && 'sr-only')}>
         {item.label}
       </span>
+      <SidebarBadge count={item.badgeCount} collapsed={collapsed} />
     </a>
   )
 }
@@ -334,6 +364,7 @@ function SidebarCollapsedFlyoutRow({
         <span data-slot="sidebar-label" className="min-w-0 truncate">
           {item.label}
         </span>
+        <SidebarBadge count={item.badgeCount} />
       </a>
     </li>
   )
@@ -657,7 +688,7 @@ function SidebarCollapsedFlyout({
         <button
           type="button"
           data-slot="sidebar-nav-group-trigger"
-          className={groupButtonClass(groupActive)}
+          className={cn('relative', groupButtonClass(groupActive))}
           aria-expanded={open}
           aria-haspopup="menu"
           title={item.label}
@@ -673,6 +704,7 @@ function SidebarCollapsedFlyout({
             </span>
           )}
           <span className="sr-only">{item.label}</span>
+          <SidebarBadge count={badgeTotal(item)} collapsed />
         </button>
       }
     />
@@ -741,6 +773,7 @@ function SidebarNavGroup({
         <span data-slot="sidebar-label" className="min-w-0 flex-1 truncate text-left">
           {item.label}
         </span>
+        {expanded ? null : <SidebarBadge count={badgeTotal(item)} />}
         <GroupChevron expanded={expanded} />
       </button>
       <AnimatePresence initial={false}>

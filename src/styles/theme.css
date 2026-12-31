@@ -15,6 +15,9 @@
   --color-primary: var(--ds-color-primary);
   --color-primary-hover: var(--ds-color-primary-hover);
   --color-primary-fg: var(--ds-color-primary-fg);
+  /* 글자로 쓰는 primary(`text-primary`)만 글자용 파랑 — 채움용 파랑은 어두운 표면 위에서 대비 4.5 에 못 미친다.
+     Tailwind 는 text-* 색에 --text-color-* 를 --color-* 보다 먼저 쓴다. bg-primary·border-primary 는 그대로다. */
+  --text-color-primary: var(--ds-color-text-brand);
 
   --color-secondary: var(--ds-color-secondary);
   --color-secondary-hover: var(--ds-color-secondary-hover);

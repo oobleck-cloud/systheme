@@ -28,6 +28,7 @@
       "사용자가 지금 작업을 끝내거나 다음으로 넘길 때 — primary",
       "보조 동작·취소·닫기 — secondary·outline·ghost",
       "되돌리기 어려운 동작(삭제·비활성화·발송) — destructive",
+      "위험하지만 이 화면의 주 동작이 아닌 것(상세 머리의 「주문 취소」) — destructive-ghost. 실행을 확정하는 확인 창 버튼은 destructive",
       "모바일 현장의 선택·연관 강조 — tonal(container 쌍)"
     ],
     "avoid": [

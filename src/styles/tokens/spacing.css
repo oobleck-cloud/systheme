@@ -21,7 +21,7 @@
    * 화면 하단에 떠 있는 앱 크롬(AI Dock 등)이 가리는 높이.
    *
    * DS 는 그 크롬의 존재를 모르므로 기본값은 0 이고, 앱 셸이 자기 값으로 덮어쓴다
-   * (mvos: `--ds-bottom-chrome-clearance: var(--mvos-ai-dock-clearance)`).
+   * (mvos: `--ds-bottom-chrome-clearance: var(--mvos-bottom-clearance)`).
    * 자기 스크롤 컨테이너를 갖는 비모달 표면(SideSheet 등)은 이 값을 padding-bottom 으로
    * 소비한다 — 떠 있는 크롬 아래 깔린 정보는 없는 것과 같기 때문이다.
    *

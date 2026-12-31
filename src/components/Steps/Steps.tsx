@@ -27,8 +27,12 @@ type StepsProps = React.HTMLAttributes<HTMLOListElement> & {
    * `compact` — 한 줄 「(✓) 필요 인원 — (✓) 가능 일정 — (3) 초안 다듬기」. 원(20px) 오른쪽에 라벨, 짧은
    *   연결선. 페이지 머리(PageHeader 제목 옆)처럼 높이가 한 줄뿐인 자리용. 원 색 규칙은 default 와 같다
    *   (지금 단계만 진한 primary, 끝난 단계는 primary-container + 체크). 가로 전용, description 없음.
+   * `bar` — 단계마다 짧은 막대, 아래 라벨. 레코드가 전체 흐름의 어디쯤인지 상세 머리·목록 칸에서 곁눈으로
+   *   읽는 자리. 지난 단계는 무채색, 지금 단계만 primary. 가로 전용·표시 전용.
    */
-  appearance?: 'default' | 'text' | 'compact'
+  appearance?: 'default' | 'text' | 'compact' | 'bar'
+  /** `bar` 전용 — 라벨을 숨기고 짧은 막대만 남긴다(목록 칸). 위치는 화면리더·title 로 말한다. */
+  hideLabels?: boolean
 }
 
 /** 글자 브레드크럼 — 상호작용 없이 위치만 말한다(onStepChange 는 무시). */
@@ -128,6 +132,62 @@ const CompactSteps = forwardRef<
 })
 CompactSteps.displayName = 'Steps.Compact'
 
+/** 막대 단계 — 상태 칩 곁에서 전체 흐름의 위치만 말한다. 라벨을 숨기면 색도 무채색으로 낮춘다(칩이 색을 갖는다). */
+const BarSteps = forwardRef<
+  HTMLOListElement,
+  Omit<StepsProps, 'appearance' | 'orientation' | 'onStepChange'>
+>(({ steps, currentStep, hideLabels = false, className, ...props }, ref) => {
+  return (
+    <ol
+      ref={ref}
+      data-slot="steps"
+      data-appearance="bar"
+      className={cn('flex items-center', hideLabels ? 'gap-0.5' : 'gap-1', className)}
+      {...props}
+    >
+      {steps.map((step, index) => {
+        const status: StepStatus =
+          index < currentStep ? 'completed' : index === currentStep ? 'current' : 'upcoming'
+        return (
+          <li
+            key={step.id}
+            data-slot="step-item"
+            data-status={status}
+            aria-current={status === 'current' ? 'step' : undefined}
+            className={cn('flex flex-col gap-1.5', hideLabels ? 'w-3.5' : 'w-12')}
+          >
+            <span
+              data-slot="steps-indicator"
+              aria-hidden
+              className={cn(
+                'rounded-full',
+                hideLabels ? 'h-0.5' : 'h-1',
+                status === 'upcoming' && 'bg-border',
+                status === 'completed' && 'bg-fg-muted',
+                status === 'current' && (hideLabels ? 'bg-fg-muted' : 'bg-primary'),
+              )}
+            />
+            <span
+              data-slot="steps-label"
+              className={cn(
+                hideLabels
+                  ? 'sr-only'
+                  : cn(
+                      'text-xs whitespace-nowrap',
+                      status === 'current' ? 'font-semibold text-fg' : 'text-fg-muted',
+                    ),
+              )}
+            >
+              {step.label}
+            </span>
+          </li>
+        )
+      })}
+    </ol>
+  )
+})
+BarSteps.displayName = 'Steps.Bar'
+
 function CheckIcon({ className = 'size-3.5' }: { className?: string }) {
   return (
     <svg
@@ -154,6 +214,7 @@ const Steps = forwardRef<HTMLOListElement, StepsProps>(
       onStepChange,
       orientation = 'horizontal',
       appearance = 'default',
+      hideLabels,
       onKeyDown,
       ...props
     },
@@ -165,6 +226,20 @@ const Steps = forwardRef<HTMLOListElement, StepsProps>(
           ref={ref}
           steps={steps}
           currentStep={currentStep}
+          className={className}
+          onKeyDown={onKeyDown}
+          {...props}
+        />
+      )
+    }
+
+    if (appearance === 'bar') {
+      return (
+        <BarSteps
+          ref={ref}
+          steps={steps}
+          currentStep={currentStep}
+          hideLabels={hideLabels}
           className={className}
           onKeyDown={onKeyDown}
           {...props}

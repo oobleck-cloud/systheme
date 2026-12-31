@@ -43,13 +43,13 @@ function PageHeader({
     <header
       data-slot="page-header"
       className={cn(
-        'flex shrink-0 flex-col gap-3 bg-background px-6 py-4',
+        'flex shrink-0 flex-col gap-3 bg-background px-6 py-3',
         bordered && 'border-b border-border',
         className,
       )}
       {...props}
     >
-      <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+      <div className="flex min-h-8 flex-wrap items-center justify-between gap-x-6 gap-y-3">
         <div className="flex min-w-0 items-center gap-4">
           {leading && (
             <div data-slot="page-header-leading" className="shrink-0">
@@ -57,25 +57,32 @@ function PageHeader({
             </div>
           )}
           <div className="flex min-w-0 flex-col gap-1">
-            {eyebrow && (
-              <span data-slot="page-header-eyebrow" className="text-xs text-fg-subtle">
-                {eyebrow}
-              </span>
-            )}
-            <div className="flex min-w-0 flex-wrap items-center gap-2">
+            <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+              {eyebrow && (
+                <span
+                  data-slot="page-header-eyebrow"
+                  className="flex items-center gap-2 text-sm text-fg-muted"
+                >
+                  {eyebrow}
+                  <span aria-hidden>/</span>
+                </span>
+              )}
               <h1
                 data-slot="page-header-title"
-                className="min-w-0 text-xl font-semibold tracking-tight text-fg"
+                className="min-w-0 text-lg font-semibold tracking-tight text-fg"
               >
                 {title}
               </h1>
               {titleAddon}
+              {description && (
+                <div
+                  data-slot="page-header-description"
+                  className="max-w-3xl text-sm text-fg-muted"
+                >
+                  {description}
+                </div>
+              )}
             </div>
-            {description && (
-              <div data-slot="page-header-description" className="max-w-3xl text-sm text-fg-subtle">
-                {description}
-              </div>
-            )}
           </div>
         </div>
         {actions && (
