@@ -173,15 +173,7 @@ function run(name, vars) {
   return rows
 }
 
-/**
- * 알려진 기준 미달 — 라이트 text-muted(gray-400) 는 3:1 에 못 미친다(2.5). 캡션·메타에 널리 쓰여
- * 값을 올리면 라이트 전 화면이 바뀌므로 다크 작업과 분리했다. 표에는 나오되 실패로 세지 않는다.
- */
-const KNOWN_BASELINE = new Set(['light|--ds-color-text-muted'])
-
-const rows = [...run('light', light), ...run('dark', dark)].map((r) =>
-  KNOWN_BASELINE.has(`${r.theme}|${r.fg}`) && !r.ok ? { ...r, ok: true, known: true } : r,
-)
+const rows = [...run('light', light), ...run('dark', dark)]
 if (process.argv.includes('--json')) {
   console.log(JSON.stringify(rows, null, 2))
 } else {
@@ -190,7 +182,7 @@ if (process.argv.includes('--json')) {
     console.log(`\n[${theme}]`)
     for (const r of rows.filter((r) => r.theme === theme)) {
       console.log(
-        `${r.known ? 'known' : r.ok ? '  ok ' : ' FAIL'} ${String(r.ratio).padStart(5)} ≥ ${String(r.min).padStart(3)}  ${short(r.fg)} on ${short(r.bg)}`,
+        `${r.ok ? '  ok ' : ' FAIL'} ${String(r.ratio).padStart(5)} ≥ ${String(r.min).padStart(3)}  ${short(r.fg)} on ${short(r.bg)}`,
       )
     }
   }
