@@ -1,12 +1,4 @@
-import {
-  scaleLinear,
-  scaleBand,
-  scaleTime,
-  scaleOrdinal,
-  scaleSqrt,
-  scaleSequential,
-  interpolateRgb,
-} from 'd3'
+import { scaleLinear, scaleBand, scaleTime, scaleOrdinal, scaleSqrt, scaleSequential } from 'd3'
 
 import type { ChartDimensions } from './types'
 
@@ -56,13 +48,21 @@ export function createSqrtScale(domain: [number, number], range: [number, number
   return scaleSqrt().domain(domain).range(range)
 }
 
-/** Sequential color scale for heatmaps (single-hue gradient). */
+/**
+ * Sequential color scale for heatmaps (single-hue gradient).
+ * 색은 CSS 가 섞는다 — 토큰이 oklch 라 d3 의 색 보간은 읽지 못하고 검은색을 낸다.
+ * `var(--ds-chart-…)` 를 그대로 넘기면 테마가 바뀔 때 다시 그리지 않아도 따라간다.
+ */
 export function createSequentialScale(
   domain: [number, number],
   lowColor: string,
   highColor: string,
 ) {
-  return scaleSequential().domain(domain).interpolator(interpolateRgb(lowColor, highColor))
+  return scaleSequential<string>()
+    .domain(domain)
+    .interpolator(
+      (t) => `color-mix(in oklab, ${lowColor}, ${highColor} ${Number((t * 100).toFixed(2))}%)`,
+    )
 }
 
 /** Derive [min, max] y-domain from multiple series, extending to 0. */
