@@ -154,7 +154,9 @@
   /* --- Text --- */
   --ds-color-text-default: var(--ds-color-gray-900);
   --ds-color-text-subtle: var(--ds-color-gray-600);
-  --ds-color-text-muted: var(--ds-color-gray-400);
+  --ds-color-text-muted: var(
+    --ds-color-gray-500
+  ); /* 캡션도 읽는 글자다. 비활성(gray-400)과 한 단계 띄운다 */
   --ds-color-text-disabled: var(--ds-color-gray-400);
   --ds-color-text-inverse: var(--ds-color-white);
   --ds-color-text-brand: var(

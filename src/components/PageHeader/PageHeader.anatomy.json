@@ -64,7 +64,10 @@
     "states": {},
     "placement": [
       "화면 루트 flex column 의 첫 자식. 스크롤 영역 밖(shrink-0)",
-      "eyebrow 는 사이드바 그룹 경로(sidebarTrailOf)에서 만든다"
+      "eyebrow 는 사이드바 그룹 경로(sidebarTrailOf)에서 만든다",
+      "한 줄로 선다 — 「경로 / 제목 + 상태 + 설명」. 좁으면 줄을 바꾼다. 제목은 text-lg(18px)",
+      "상세 화면의 핵심 줄(지금 할 일·기한·진행 단계)은 children 에 FactStrip 으로",
+      "액션 순서 — 위험한 동작(destructive-ghost) · 보조(outline) · 지금 할 일(primary, 맨 오른쪽)"
     ],
     "examples": [
       "screens/ops-schedule",

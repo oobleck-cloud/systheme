@@ -39,7 +39,16 @@ export type AppBarProps = Omit<React.HTMLAttributes<HTMLElement>, 'title'> & {
  */
 const AppBar = forwardRef<HTMLElement, AppBarProps>(
   (
-    { title, onBack, backLabel = '뒤로', leading, trailing, density = 'default', className, ...props },
+    {
+      title,
+      onBack,
+      backLabel = '뒤로',
+      leading,
+      trailing,
+      density = 'default',
+      className,
+      ...props
+    },
     ref,
   ) => {
     const side = sideClass[density]
@@ -64,7 +73,10 @@ const AppBar = forwardRef<HTMLElement, AppBarProps>(
         className={cn(appBarVariants({ density }), className)}
         {...props}
       >
-        <div data-slot="app-bar-leading" className={cn('flex shrink-0 items-center justify-center', side)}>
+        <div
+          data-slot="app-bar-leading"
+          className={cn('flex shrink-0 items-center justify-center', side)}
+        >
           {start}
         </div>
         <h1
@@ -76,7 +88,10 @@ const AppBar = forwardRef<HTMLElement, AppBarProps>(
         >
           {title}
         </h1>
-        <div data-slot="app-bar-trailing" className={cn('flex shrink-0 items-center justify-center', side)}>
+        <div
+          data-slot="app-bar-trailing"
+          className={cn('flex shrink-0 items-center justify-center', side)}
+        >
           {trailing}
         </div>
       </header>

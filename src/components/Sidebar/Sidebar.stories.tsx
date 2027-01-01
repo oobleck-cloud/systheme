@@ -255,3 +255,33 @@ export const CollapseToggle: Story = {
     await expect(args.onCollapseChange).toHaveBeenCalledWith(false)
   },
 }
+
+const badgeItems: SidebarItem[] = [
+  { id: 'home', label: '홈', href: '/', icon: createIconElement(Home, 'md') },
+  {
+    id: 'chat-group',
+    label: '채팅',
+    href: '#chat',
+    icon: createIconElement(Settings, 'md'),
+    children: [
+      { id: 'chat', label: '상담 채팅', href: '/chat', badgeCount: 3 },
+      { id: 'specs', label: '답변 기준', href: '/specs', badgeCount: 0 },
+    ],
+  },
+]
+
+/** 손볼 건수 — 펼치면 하위 항목에 숫자, 사이드바를 접으면 묶음 아이콘에 점. 0건은 그리지 않는다. */
+export const BadgeCount: Story = {
+  render: () => {
+    const [collapsed, setCollapsed] = useState(false)
+    return (
+      <Sidebar
+        items={badgeItems}
+        activeItemId="chat"
+        collapsed={collapsed}
+        onCollapseChange={setCollapsed}
+        onNavigate={() => undefined}
+      />
+    )
+  },
+}

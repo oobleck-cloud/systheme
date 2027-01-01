@@ -193,6 +193,43 @@ export const StripedRowsFlush: Story = {
   ),
 }
 
+/** 운영 목록 밀도 — 글자는 default 그대로, 위아래만 7px. 카드 안에 들면 선도 누른다(divider="subtle"). */
+export const SnugDensity: Story = {
+  render: () => (
+    <Table density="snug" divider="subtle">
+      <TableFrame>
+        <TableHeader>
+          <TableHead>지금 할 일</TableHead>
+          <TableHead>이사일</TableHead>
+        </TableHeader>
+        <TableBody>
+          <TableRow>
+            <TableCell>
+              <TableStackedText
+                emphasis="strong"
+                primary="방문상담 예약"
+                secondary="2시간 지남"
+                secondaryTone="error"
+              />
+            </TableCell>
+            <TableCell>
+              <TableStackedText primary="1월 20일 (수)" secondary="20일 남음" />
+            </TableCell>
+          </TableRow>
+          <TableRow>
+            <TableCell>
+              <TableStackedText emphasis="muted" primary="방문 기다리는 중" secondary="1월 6일" />
+            </TableCell>
+            <TableCell>
+              <TableStackedText primary="1월 28일 (목)" secondary="28일 남음" />
+            </TableCell>
+          </TableRow>
+        </TableBody>
+      </TableFrame>
+    </Table>
+  ),
+}
+
 export const StackedCell: Story = {
   name: 'Stacked text in cell',
   render: () => (

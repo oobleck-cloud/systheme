@@ -118,6 +118,21 @@ export const CompactAppearance: Story = {
   },
 }
 
+const orderStages: StepItem[] = ['접수', '방문', '견적', '계약', '이사'].map((label) => ({
+  id: label,
+  label,
+}))
+
+/** 막대 — 상세 머리 오른쪽. 지난 단계는 무채색, 지금 단계만 primary. */
+export const BarAppearance: Story = {
+  args: { appearance: 'bar', currentStep: 2, steps: orderStages },
+}
+
+/** 막대만 — 목록의 상태 칩 아래. 라벨은 화면리더만 읽는다. */
+export const BarWithoutLabels: Story = {
+  args: { appearance: 'bar', hideLabels: true, currentStep: 2, steps: orderStages },
+}
+
 /** 표시 전용 — onStepChange 가 없으면 완료 단계도 클릭되지 않는다(모든 indicator 가 disabled). */
 export const Disabled: Story = {
   args: { currentStep: 1, onStepChange: undefined },

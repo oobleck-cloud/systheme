@@ -19,7 +19,8 @@ import { cn } from '@/utils/cn'
  * 다섯은 전부 보여야 하는 최소 구성이므로, 줄어드는 쪽은 각 칸이고 바닥은 터치 타깃(40px)이다.
  */
 const pageControlClassName = 'w-full min-w-0 px-0 tabular-nums'
-const pageSlotClassName = 'flex w-12 min-w-10 shrink items-center justify-center'
+const pageSlotClassName =
+  'flex w-12 min-w-10 shrink items-center justify-center @[26rem]/pagination:w-9 @[26rem]/pagination:min-w-8'
 
 type PaginationProps = React.HTMLAttributes<HTMLElement> & {
   page?: number
@@ -125,12 +126,12 @@ function Pagination({
       <div className="relative flex max-w-full items-center justify-center">
         <div
           data-slot="pagination-controls"
-          className="flex min-w-0 items-center justify-center gap-1.5 @[26rem]/pagination:gap-2"
+          className="flex min-w-0 items-center justify-center gap-1.5 @[26rem]/pagination:gap-0.5"
         >
           <IconButton
             type="button"
-            variant="secondary"
-            size="md"
+            variant="ghost"
+            size="sm"
             className="shrink-0"
             data-slot="pagination-first"
             aria-label={firstLabel}
@@ -141,7 +142,7 @@ function Pagination({
           </IconButton>
           <ul
             data-slot="pagination-pages"
-            className="flex min-w-0 items-center gap-1.5 @[26rem]/pagination:gap-2"
+            className="flex min-w-0 items-center gap-1.5 @[26rem]/pagination:gap-0.5"
           >
             {slots.map((item, idx) => {
               const slotClass = cn(
@@ -171,8 +172,8 @@ function Pagination({
                 <li key={`page-${item}-${idx}`} className={slotClass}>
                   <Button
                     type="button"
-                    variant={item === safePage ? 'primary' : 'secondary'}
-                    size="md"
+                    variant={item === safePage ? 'secondary' : 'ghost'}
+                    size="sm"
                     density="default"
                     className={pageControlClassName}
                     data-slot="pagination-page-control"
@@ -187,8 +188,8 @@ function Pagination({
           </ul>
           <IconButton
             type="button"
-            variant="secondary"
-            size="md"
+            variant="ghost"
+            size="sm"
             className="shrink-0"
             data-slot="pagination-last"
             aria-label={lastLabel}

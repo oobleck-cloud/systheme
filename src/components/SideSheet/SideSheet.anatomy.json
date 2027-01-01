@@ -78,7 +78,7 @@
       "empty": "EmptyState"
     },
     "placement": [
-      "오른쪽 고정. 하단 크롬(AI Dock) 여백은 시트가 스스로 소비한다"
+      "오른쪽 고정. 바닥 여백(--ds-bottom-chrome-clearance)은 시트가 스스로 소비한다"
     ],
     "examples": [
       "widgets/customer-history"

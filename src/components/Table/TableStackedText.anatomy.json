@@ -2,7 +2,10 @@
   "id": "table-stacked-text",
   "state": {
     "primary": "React.ReactNode",
-    "secondary": "React.ReactNode"
+    "secondary": "React.ReactNode",
+    "emphasis": "'default' | 'strong' | 'muted'",
+    "secondaryTone": "'warning' | 'error'",
+    "truncate": "boolean"
   },
   "events": [],
   "anatomy": {

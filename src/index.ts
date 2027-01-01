@@ -266,6 +266,8 @@ export type {
 } from './components/DetailPanel'
 export { FactList, FactRow } from './components/FactList'
 export type { FactListProps, FactRowProps, FactMark } from './components/FactList'
+export { FactStrip } from './components/FactStrip'
+export type { FactStripProps, FactStripItem, FactStripTone } from './components/FactStrip'
 export type { DescriptionRowProps } from './components/DescriptionRow'
 export { EditableTagField } from './components/EditableTagField'
 export type { EditableTagFieldOption, EditableTagFieldProps } from './components/EditableTagField'
@@ -777,6 +779,15 @@ export {
   createIconElement,
   iconClassName,
   BookUser,
+  Bot,
+  Building2,
+  Fuel,
+  GraduationCap,
+  KeyRound,
+  Scale,
+  UserSearch,
+  Wand2,
+  UserCheck,
   ArrowDown,
   ArrowLeftRight,
   AlarmClock,

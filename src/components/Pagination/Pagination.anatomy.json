@@ -61,7 +61,7 @@
     "limits": {
       "perRegion": 1,
       "items": "siblingCount 기본 1 — 현재 페이지 양옆 1개 + 처음·끝 + 말줄임",
-      "width": "페이지 슬롯 폭 w-12 고정, 양 끝은 아이콘 버튼(«/»). 좁으면 현재±1 만 남고 나머지 슬롯은 접힌다(@[26rem]/pagination)"
+      "width": "페이지 슬롯 폭은 넓은 화면 w-9(버튼 32px), 폰 폭 최소 40px. 양 끝은 아이콘 버튼(«/»). 좁으면 현재±1 만 남고 나머지 슬롯은 접힌다(@[26rem]/pagination)"
     },
     "states": {
       "disabled": "첫 페이지에서 «, 끝 페이지에서 » 가 자동 비활성",
@@ -69,7 +69,7 @@
     },
     "placement": [
       "목록 아래 가운데. 요약은 넓으면 컨트롤 왼쪽 밖(mr-4), 좁으면 컨트롤 위 한 줄",
-      "화면 마지막 요소면 AI Dock 여백(pb-[var(--mvos-ai-dock-clearance)]) 을 소비한다"
+      "화면 마지막 요소면 앱의 바닥 여백(mvos: pb-[var(--mvos-bottom-clearance)]) 을 소비한다"
     ],
     "examples": [
       "components-l1-pagination--default",

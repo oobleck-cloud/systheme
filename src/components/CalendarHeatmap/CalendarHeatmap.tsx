@@ -1,12 +1,13 @@
 'use client'
 
-import { scaleSequential, interpolateRgb, timeWeek, timeSunday, min, max } from 'd3'
+import { timeWeek, timeSunday, min, max } from 'd3'
 import * as React from 'react'
 
 import type { ChartMargin, CalendarEntry } from '@/utils/chart/types'
 
 import { ChartFrame } from '@/components/ChartFrame/ChartFrame'
-import { readToken, CHART_TOKENS } from '@/utils/chart/readToken'
+import { CHART_TOKENS } from '@/utils/chart/readToken'
+import { createSequentialScale } from '@/utils/chart/scales'
 import { useChartTooltip } from '@/utils/chart/tooltip'
 import { cn } from '@/utils/cn'
 
@@ -126,17 +127,17 @@ function CalendarInner({
 }) {
   const { margin } = dims
 
-  const seqLow = readToken(CHART_TOKENS.seqLow, null)
-  const seqHigh = readToken('--ds-chart-series-2', null)
-  const gridColor = readToken(CHART_TOKENS.grid, null)
-  const axisLabelColor = readToken(CHART_TOKENS.axisLabel, null)
+  const gridColor = `var(${CHART_TOKENS.grid})`
+  const axisLabelColor = `var(${CHART_TOKENS.axisLabel})`
 
   const values = data.map((d) => d.value)
   const vMin = min(values) ?? 0
   const vMax = max(values) ?? 1
-  const colorScale = scaleSequential()
-    .domain([vMin, vMax])
-    .interpolator(interpolateRgb(seqLow || '#f0fdf4', seqHigh || '#16a34a'))
+  const colorScale = createSequentialScale(
+    [vMin, vMax],
+    `var(${CHART_TOKENS.seqLow})`,
+    'var(--ds-chart-series-2)',
+  )
 
   const dataMap = new Map(data.map((d) => [d.date, d]))
   const step = cellSize + cellGap

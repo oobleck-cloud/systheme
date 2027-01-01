@@ -365,7 +365,7 @@ function SideSheet({
           >
             <div
               data-slot="side-sheet-body"
-              /* 마지막 스크롤 컨테이너이므로 하단 크롬(AI Dock) 여백을 여기서 소비한다.
+              /* 마지막 스크롤 컨테이너이므로 앱의 바닥 여백을 여기서 소비한다.
                  시트는 모달이 아니라 크롬이 계속 떠 있고, 목록 끝이 그 아래 깔린다. */
               className="h-full overflow-y-auto overflow-x-hidden pb-[var(--ds-bottom-chrome-clearance)] text-sm text-fg"
             >

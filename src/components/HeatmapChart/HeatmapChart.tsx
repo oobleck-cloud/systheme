@@ -1,13 +1,14 @@
 'use client'
 
-import { scaleBand, scaleSequential, interpolateRgb, min, max } from 'd3'
+import { scaleBand, min, max } from 'd3'
 import * as React from 'react'
 
 import type { ChartMargin, HeatCell } from '@/utils/chart/types'
 
 import { ChartFrame } from '@/components/ChartFrame/ChartFrame'
 import { compactFormat } from '@/utils/chart/axes'
-import { readToken, CHART_TOKENS } from '@/utils/chart/readToken'
+import { CHART_TOKENS } from '@/utils/chart/readToken'
+import { createSequentialScale } from '@/utils/chart/scales'
 import { useChartTooltip } from '@/utils/chart/tooltip'
 import { cn } from '@/utils/cn'
 
@@ -102,9 +103,7 @@ function HeatmapInner({
 }) {
   const { margin, innerWidth, innerHeight } = dims
 
-  const axisLabelColor = readToken(CHART_TOKENS.axisLabel, null)
-  const seqLow = readToken(CHART_TOKENS.seqLow, null)
-  const seqHigh = readToken(CHART_TOKENS.seqHigh, null)
+  const axisLabelColor = `var(${CHART_TOKENS.axisLabel})`
 
   const values = data.map((d) => d.value)
   const vMin = min(values) ?? 0
@@ -112,9 +111,11 @@ function HeatmapInner({
 
   const xScale = scaleBand().domain(xLabels).range([0, innerWidth]).padding(0.05)
   const yScale = scaleBand().domain(yLabels).range([0, innerHeight]).padding(0.05)
-  const colorScale = scaleSequential()
-    .domain([vMin, vMax])
-    .interpolator(interpolateRgb(seqLow || '#dbeafe', seqHigh || '#1e40af'))
+  const colorScale = createSequentialScale(
+    [vMin, vMax],
+    `var(${CHART_TOKENS.seqLow})`,
+    `var(${CHART_TOKENS.seqHigh})`,
+  )
 
   const cellMap = new Map(data.map((d) => [`${d.x}|${d.y}`, d]))
 
@@ -129,7 +130,8 @@ function HeatmapInner({
           const cy = yScale(yl) ?? 0
           const cw = xScale.bandwidth()
           const ch = yScale.bandwidth()
-          const textColor = val > (vMin + vMax) / 2 ? 'white' : axisLabelColor
+          const textColor =
+            val > (vMin + vMax) / 2 ? 'var(--ds-color-text-inverse)' : axisLabelColor
 
           return (
             <g key={`${xl}|${yl}`} data-slot="heatmap-chart-segment">
